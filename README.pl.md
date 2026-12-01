@@ -24,8 +24,9 @@ Każdy build zawiera wszystko z wcześniejszych buildów tej samej linii zmian
 | 1522118 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`9a6b1b6`](https://github.com/b-hubit/AndroidAPS/commit/9a6b1b6) | Godzina odczytu zamiast licznika – pasek znowu widoczny | wygaszony |
 | 1522547 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`bcf2d50`](https://github.com/b-hubit/AndroidAPS/commit/bcf2d50) | „3' temu” zamiast godziny, minuty odświeżane przez Home Assistant | aktywny |
 | 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | Osobny pasek dla każdego iPhone'a – kilka osób może obserwować jednocześnie (aplikacja wysyła identyfikator urządzenia) | aktywny |
-| 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Ostrzeżenia na pasku: czerwony (!) = brak aktualizacji od 5 min, pomarańczowy ⚠ = odczyt starszy niż 11 min (wymaga nowego `aaps_live_activity.py`) | **aktualny** |
+| 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Ostrzeżenia na pasku: czerwony (!) = brak aktualizacji od 5 min, pomarańczowy ⚠ = odczyt starszy niż 11 min (wymaga nowego `aaps_live_activity.py`) | aktywny |
 | 1534200 | 01.12.2026 | AAPSClient | `ios-trend-arrow` | [`e3f1993`](https://github.com/b-hubit/AndroidAPS/commit/e3f1993) | **AAPS 4.0.1** + strzałka Dexcom, bez paska Live. Dawne poprawki szybkości są już oficjalne (4.0.1) | aktywny |
+| 1534312 | 01.12.2026 | AAPS Live | `ios-live-activity` | [`626d263`](https://github.com/b-hubit/AndroidAPS/commit/626d263) | **AAPS 4.0.1** + strzałka Dexcom + pasek Live z ostrzeżeniami (ekran blokady, Dynamic Island, Watch, CarPlay). Dawne poprawki szybkości i alarmu „brak odczytów” są już oficjalne (4.0.1) | **aktualny** |
 
 ## Gałęzie
 

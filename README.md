@@ -24,8 +24,9 @@ Each build contains everything from the earlier builds of the same line of chang
 | 1522118 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`9a6b1b6`](https://github.com/b-hubit/AndroidAPS/commit/9a6b1b6) | Reading time instead of the timer – bar visible again | expired |
 | 1522547 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`bcf2d50`](https://github.com/b-hubit/AndroidAPS/commit/bcf2d50) | “3' temu” (minutes ago) instead of the time, refreshed by Home Assistant | active |
 | 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | One bar per iPhone – several people can follow at once (the app sends a device id) | active |
-| 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Warnings on the bar: red (!) = no updates for 5 min, orange ⚠ = reading older than 11 min (needs the new `aaps_live_activity.py`) | **current** |
+| 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Warnings on the bar: red (!) = no updates for 5 min, orange ⚠ = reading older than 11 min (needs the new `aaps_live_activity.py`) | active |
 | 1534200 | 01.12.2026 | AAPSClient | `ios-trend-arrow` | [`e3f1993`](https://github.com/b-hubit/AndroidAPS/commit/e3f1993) | **AAPS 4.0.1** + Dexcom trend arrow, no Live Activity. The old speed fixes are now official (4.0.1) | active |
+| 1534312 | 01.12.2026 | AAPS Live | `ios-live-activity` | [`626d263`](https://github.com/b-hubit/AndroidAPS/commit/626d263) | **AAPS 4.0.1** + Dexcom trend arrow + Live Activity bar with warnings (Lock Screen, Dynamic Island, Watch, CarPlay). Old speed and missed-readings fixes are now official (4.0.1) | **current** |
 
 ## Branches
 
