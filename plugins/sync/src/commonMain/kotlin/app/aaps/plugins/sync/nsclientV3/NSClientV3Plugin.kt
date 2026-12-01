@@ -55,6 +55,7 @@ import app.aaps.core.ui.compose.icons.IcPluginNsClient
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.plugins.sync.SyncStrings
 import app.aaps.plugins.sync.nsclientV3.clientcontrol.AuthorizedClientsRepository
+import app.aaps.plugins.sync.nsclientV3.clientcontrol.ClientControlKeyMigration
 import app.aaps.plugins.sync.nsclientV3.clientcontrol.ClientControlReceiver
 import app.aaps.plugins.sync.nsclientV3.clientcontrol.ClientControlRoundTrip
 import app.aaps.plugins.sync.nsclientV3.clientcontrol.OrphanDetector
@@ -121,8 +122,15 @@ import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import dev.zacsweers.metro.IntKey as MetroIntKey
 
+/**
+ * The Nightscout address as the setting holds it, without spaces. An address never holds a space, but a phone keyboard
+ * easily adds one, often at the end. Ktor throws on a host with a space in it, and that crashed the app (Crashlytics,
+ * 2026-11).
+ */
+internal fun nsClientUrlWithoutSpaces(url: String): String = url.filterNot { it.isWhitespace() }
+
 /** The Nightscout address as the setting holds it, in the form `NSAndroidClientImpl` takes: no scheme, no last slash. */
-internal fun nsClientBaseUrl(url: String): String = url.lowercase().replace("https://", "").replace(Regex("/$"), "")
+internal fun nsClientBaseUrl(url: String): String = nsClientUrlWithoutSpaces(url).lowercase().replace("https://", "").replace(Regex("/$"), "")
 
 // The new atomics are still experimental; pendingLoop/pendingUpload use load/store/compareAndSet.
 @OptIn(ExperimentalAtomicApi::class)
@@ -157,6 +165,7 @@ class NSClientV3Plugin(
     private val nsConnection: NsConnection,
     private val nsLoadExecutor: NsLoadExecutor,
     notificationManager: NotificationManager,
+    private val clientControlKeyMigration: ClientControlKeyMigration,
 ) : NsClient, Sync, PluginBaseWithPreferences(
     PluginDescription()
         .mainType(PluginType.SYNC)
@@ -236,9 +245,9 @@ class NSClientV3Plugin(
     internal var initialLoadFinished = false
 
     /**
-     * AAPSCLIENT: the newest srvModified of the device statuses loaded so far, see LoadDeviceStatusRunner.
-     * b-hubit fork: stored, so a start loads only what is new (and the last 15 minutes)
-     * instead of 48 hours. A database reset or full sync clears it (resetToFullSync), and 48 hours load again.
+     * AAPSCLIENT: the newest srvModified of the device statuses loaded so far, see LoadDeviceStatusRunner. Not
+     * stored: after a start the client loads the last 48 hours again, so a database that lost its loop
+     * results gets them back.
      */
     internal var lastLoadedDeviceStatusSrvModified = 0L
 
@@ -264,12 +273,6 @@ class NSClientV3Plugin(
         super.onStart()
 
         lastLoadedSrvModified = Json.decodeFromString(preferences.get(NsclientStringKey.V3LastModified))
-        // b-hubit fork: both survive a restart. iOS ends a backgrounded app often, and
-        // each start then began the first load again from 100 days back, and reloaded 48 hours of
-        // device statuses. A full sync or a database reset still clears both (resetToFullSync).
-        firstLoadContinueTimestamp = runCatching { Json.decodeFromString(LastModified.serializer(), preferences.get(NsclientStringKey.V3FirstLoadContinue)) }
-            .getOrDefault(LastModified(LastModified.Collections()))
-        lastLoadedDeviceStatusSrvModified = preferences.get(NsclientLongKey.DeviceStatusLastLoadedSrvModified)
 
         setClient()
 
@@ -281,6 +284,11 @@ class NSClientV3Plugin(
         if (!config.AAPSCLIENT) scope.launch {
             runCatching { storeClientControlSwitchForPairedClients() }
                 .onFailure { aapsLogger.error(LTag.NSCLIENT, "Storing the client-control switch failed: ${it.message}", it) }
+        }
+        // The client-control secrets move to the new key (#5674). Like the line above, it must never stop the start.
+        scope.launch {
+            runCatching { clientControlKeyMigration.run() }
+                .onFailure { aapsLogger.error(LTag.NSCLIENT, "ClientControl: moving the secrets to the new key failed: ${it.message}", it) }
         }
         // Client: probe the master the moment the WS (re)connects — the pong clears the offline banner
         // fast, and the bundled config re-fetch picks up anything missed while disconnected.
@@ -554,14 +562,6 @@ class NSClientV3Plugin(
     // bumps this from the newest devicestatus's own created_at — but ONLY for a LIVE WS push (live=true),
     // never the catch-up/initial worker load, so a stale historical devicestatus pulled at boot can't mark
     // a long-offline master alive. So the client waits for the master's first real-time devicestatus.
-    private val _lastCatchUpAt = MutableStateFlow(0L)
-    override val lastCatchUpAt: StateFlow<Long> = _lastCatchUpAt.asStateFlow()
-
-    /** A load round has fetched glucose values and treatments, see [NsClient.lastCatchUpAt]. */
-    fun markCaughtUp(now: Long) {
-        _lastCatchUpAt.update { maxOf(it, now) }
-    }
-
     private val _lastDevicestatusReceivedAt = MutableStateFlow(0L)
     override val lastDevicestatusReceivedAt: StateFlow<Long> = _lastDevicestatusReceivedAt.asStateFlow()
 
@@ -724,20 +724,6 @@ class NSClientV3Plugin(
             executeLoop("START $reason")
     }
 
-    override fun reconnectAfterResume(reason: String) {
-        if (!isEnabled()) return
-        if (preferences.get(NsclientBooleanKey.NsPaused)) return
-        aapsLogger.debug(LTag.CORE, "Back from the background ($reason), reconnecting to Nightscout")
-        if (preferences.get(BooleanKey.NsClient3UseWs) && nsConnection.supportsWebsocket) {
-            // stop() then start(): start() alone is idempotent and would keep the dead socket. The
-            // new socket's subscribe clears initialLoadFinished and runs the catch-up round.
-            nsConnection.stop()
-            nsConnection.start("resume")
-        } else {
-            executeLoop("RESUME")
-        }
-    }
-
     override fun pause(newState: Boolean) {
         // Cancel any in-flight WorkManager job so a stuck worker can't keep
         // workIsRunning() == true after unpause and silently block all uploads
@@ -760,17 +746,11 @@ class NSClientV3Plugin(
         }
 
     override fun updateLatestBgReceivedIfNewer(latestReceived: Long) {
-        if (isFirstLoad(NsClient.Collection.ENTRIES)) {
-            firstLoadContinueTimestamp.collections.entries = latestReceived
-            storeFirstLoadContinue()
-        }
+        if (isFirstLoad(NsClient.Collection.ENTRIES)) firstLoadContinueTimestamp.collections.entries = latestReceived
     }
 
     override fun updateLatestTreatmentReceivedIfNewer(latestReceived: Long) {
-        if (isFirstLoad(NsClient.Collection.TREATMENTS)) {
-            firstLoadContinueTimestamp.collections.treatments = latestReceived
-            storeFirstLoadContinue()
-        }
+        if (isFirstLoad(NsClient.Collection.TREATMENTS)) firstLoadContinueTimestamp.collections.treatments = latestReceived
     }
 
     override suspend fun resetToFullSync() {
@@ -779,8 +759,6 @@ class NSClientV3Plugin(
         lastLoadedDeviceStatusSrvModified = 0L
         initialLoadFinished = false
         storeLastLoadedSrvModified()
-        storeFirstLoadContinue()
-        preferences.put(NsclientLongKey.DeviceStatusLastLoadedSrvModified, 0L)
         dataSyncSelectorV3.resetToNextFullSync()
         fullSyncRequested.store(true)
     }
@@ -1222,10 +1200,6 @@ class NSClientV3Plugin(
 
     fun storeLastLoadedSrvModified() {
         preferences.put(NsclientStringKey.V3LastModified, Json.encodeToString(LastModified.serializer(), lastLoadedSrvModified))
-    }
-
-    private fun storeFirstLoadContinue() {
-        preferences.put(NsclientStringKey.V3FirstLoadContinue, Json.encodeToString(LastModified.serializer(), firstLoadContinueTimestamp))
     }
 
     internal fun executeLoop(origin: String) {
