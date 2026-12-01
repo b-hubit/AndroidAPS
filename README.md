@@ -2,8 +2,8 @@
 
 [🇵🇱 Wersja polska](README.pl.md) · Fork and branch description: `B-HUBIT.md` in every code branch
 
-Every build from the **iOS TestFlight** workflow of this repository. The build number is the minutes
-since 1 Jan 2024 at build time, so it only grows and never repeats. The app version is always 4.0.0.
+Every build from the **iOS TestFlight (b-hubit)** workflow of this repository. The build number is the minutes
+since 1 Jan 2024 at build time, so it only grows and never repeats. The app version is 4.0.0 up to build 1525674 and 4.0.1 from build 1534200.
 
 Each build contains everything from the earlier builds of the same line of changes
 (`ios-trend-arrow` → `ios-perf-test` → `ios-bg-alarm-test` → `ios-live-activity`).
@@ -23,7 +23,9 @@ Each build contains everything from the earlier builds of the same line of chang
 | 1522097 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`640d4df`](https://github.com/b-hubit/AndroidAPS/commit/640d4df) | Glucose on one line + counting timer (bug: blank bar) | expired |
 | 1522118 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`9a6b1b6`](https://github.com/b-hubit/AndroidAPS/commit/9a6b1b6) | Reading time instead of the timer – bar visible again | expired |
 | 1522547 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`bcf2d50`](https://github.com/b-hubit/AndroidAPS/commit/bcf2d50) | “3' temu” (minutes ago) instead of the time, refreshed by Home Assistant | active |
-| 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | One bar per iPhone – several people can follow at once (the app sends a device id) | **current** |
+| 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | One bar per iPhone – several people can follow at once (the app sends a device id) | active |
+| 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Warnings on the bar: red (!) = no updates for 5 min, orange ⚠ = reading older than 11 min (needs the new `aaps_live_activity.py`) | **current** |
+| 1534200 | 01.12.2026 | AAPSClient | `ios-trend-arrow` | [`e3f1993`](https://github.com/b-hubit/AndroidAPS/commit/e3f1993) | **AAPS 4.0.1** + Dexcom trend arrow, no Live Activity. The old speed fixes are now official (4.0.1) | active |
 
 ## Branches
 

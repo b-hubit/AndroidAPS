@@ -3,7 +3,7 @@
 [🇬🇧 English version](README.md) · Opis forka i gałęzi: `B-HUBIT.pl.md` w każdej gałęzi kodu
 
 Każdy build z workflow **„iOS TestFlight”** w tym repo. Numer buildu to liczba minut od 1.01.2024
-w chwili budowania, więc rośnie z czasem i nigdy się nie powtarza. Wersja aplikacji to zawsze 4.0.0.
+w chwili budowania, więc rośnie z czasem i nigdy się nie powtarza. Wersja aplikacji to 4.0.0 do buildu 1525674, a od buildu 1534200 – 4.0.1.
 
 Każdy build zawiera wszystko z wcześniejszych buildów tej samej linii zmian
 (`ios-trend-arrow` → `ios-perf-test` → `ios-bg-alarm-test` → `ios-live-activity`).
@@ -23,7 +23,9 @@ Każdy build zawiera wszystko z wcześniejszych buildów tej samej linii zmian
 | 1522097 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`640d4df`](https://github.com/b-hubit/AndroidAPS/commit/640d4df) | Glukoza w jednej linii + licznik czasu (błąd: pusty pasek) | wygaszony |
 | 1522118 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`9a6b1b6`](https://github.com/b-hubit/AndroidAPS/commit/9a6b1b6) | Godzina odczytu zamiast licznika – pasek znowu widoczny | wygaszony |
 | 1522547 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`bcf2d50`](https://github.com/b-hubit/AndroidAPS/commit/bcf2d50) | „3' temu” zamiast godziny, minuty odświeżane przez Home Assistant | aktywny |
-| 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | Osobny pasek dla każdego iPhone'a – kilka osób może obserwować jednocześnie (aplikacja wysyła identyfikator urządzenia) | **aktualny** |
+| 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | Osobny pasek dla każdego iPhone'a – kilka osób może obserwować jednocześnie (aplikacja wysyła identyfikator urządzenia) | aktywny |
+| 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Ostrzeżenia na pasku: czerwony (!) = brak aktualizacji od 5 min, pomarańczowy ⚠ = odczyt starszy niż 11 min (wymaga nowego `aaps_live_activity.py`) | **aktualny** |
+| 1534200 | 01.12.2026 | AAPSClient | `ios-trend-arrow` | [`e3f1993`](https://github.com/b-hubit/AndroidAPS/commit/e3f1993) | **AAPS 4.0.1** + strzałka Dexcom, bez paska Live. Dawne poprawki szybkości są już oficjalne (4.0.1) | aktywny |
 
 ## Gałęzie
 
