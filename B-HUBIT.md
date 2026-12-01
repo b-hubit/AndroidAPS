@@ -6,22 +6,20 @@ This fork builds the iOS **AAPSClient** (the AAPS follower and remote-control ap
 
 ## This branch: `ios-trend-arrow`
 
-**What it is:** `master` plus two improvements for the iOS client:
+**What it is:** official **AAPS 4.0.1** (`master`) plus one change for the iOS client:
 
 | Change | Why | Upstream |
 |---|---|---|
 | Trend arrow from the CGM source (Dexcom) instead of the one AAPS 4.0 calculates from the last 5 minutes | AAPS 4.0 always draws its own arrow, which often differs from the Dexcom app | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512), open |
-| Faster start: time zone cached, quicker log writer, Nightscout load cursors kept, statistics computed only on screen, first IOB calculation right after start | the client needed about 1 minute after opening; now about 10 s | [#5484](https://github.com/nightscout/AndroidAPS/issues/5484), [#5485](https://github.com/nightscout/AndroidAPS/issues/5485), fixed upstream in `dev` |
 
 **Why it is kept:** a fallback everyday build without the Live Activity and without Home Assistant.
 `ios-live-activity` contains everything from this branch.
 
-**Build:** Actions → **iOS TestFlight** → Run workflow → branch `ios-trend-arrow`. Shows in
-TestFlight as **AAPSClient** (last build 1495539).
+**Build:** Actions → **iOS TestFlight (b-hubit)** → Run workflow → branch `ios-trend-arrow`. Shows in
+TestFlight as **AAPSClient**.
 
-**To do on a new AAPS release:** merge `master` into this branch; where upstream fixed the same
-problem (start time, IOB), take the upstream code and drop ours; keep the trend arrow until #5512
-is solved.
+**On a new AAPS release:** merge `master` into this branch; keep the trend arrow until #5512 is
+solved. The speed fixes this branch had on 4.0.0 are now the official ones (4.0.1).
 
 ## Branches
 
@@ -35,7 +33,7 @@ is solved.
 
 ## Building
 
-1. Actions → **iOS TestFlight** → **Run workflow** → choose the branch → Run. About 40–60 min.
+1. Actions → **iOS TestFlight (b-hubit)** → **Run workflow** → choose the branch → Run. About 40–60 min.
 2. TestFlight shows the build 5–15 min later (App Store Connect → AAPSClient → TestFlight). The build
    number is the minutes since 1 Jan 2024, so it only grows. Record it in `ios-builds`.
 3. Already in place (only needed again for a new organisation): org secrets `TEAMID`,
@@ -47,9 +45,8 @@ is solved.
 
 ## New AAPS release
 
-1. `master` → **Sync fork → Update branch**. Expect a conflict in `.github/workflows/ios-testflight.yml`:
-   upstream 4.0.1 brings its own file with that name. Keep ours (rename it, e.g. to
-   `b-hubit-ios-testflight.yml`) so both can exist.
+1. `master` → **Sync fork → Update branch**. Our workflow is `.github/workflows/b-hubit-ios-testflight.yml`
+   ("iOS TestFlight (b-hubit)"); the official `ios-testflight.yml` stays as it is and does not run in forks.
 2. Merge `master` into `ios-trend-arrow` and `ios-live-activity` (a pull request `master` → branch).
 3. Build, test on the phone, add the builds to `ios-builds`.
 
@@ -57,9 +54,9 @@ is solved.
 
 | Issue | Topic | State |
 |---|---|---|
-| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | slow start on iOS (time zone) | fixed in `dev` |
-| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | first IOB calculation waits for an event | fixed in `dev` |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | false "BG readings missed" after start / resume | fixed in `dev` |
+| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | slow start on iOS (time zone) | fixed in 4.0.1 |
+| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | first IOB calculation waits for an event | fixed in 4.0.1 |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | false "BG readings missed" after start / resume | fixed in 4.0.1 |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | trend arrow differs from Dexcom | open |
 
 ## Rules

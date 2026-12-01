@@ -6,21 +6,20 @@ Ten fork buduje **AAPSClient** na iOS (aplikację AAPS do podglądu i zdalnego s
 
 ## Ta gałąź: `ios-trend-arrow`
 
-**Co zawiera:** `master` i dwie poprawki klienta na iOS:
+**Co zawiera:** oficjalne **AAPS 4.0.1** (`master`) i jedną zmianę klienta na iOS:
 
 | Zmiana | Po co | U twórców |
 |---|---|---|
 | Strzałka trendu ze źródła CGM (Dexcom) zamiast liczonej przez AAPS 4.0 z ostatnich 5 minut | AAPS 4.0 zawsze rysuje własną strzałkę, często inną niż w aplikacji Dexcom | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512), otwarte |
-| Szybszy start: zapamiętana strefa czasowa, szybsze logowanie, zapamiętane kursory Nightscout, statystyki liczone tylko na ekranie, pierwsze przeliczenie IOB od razu po starcie | klient potrzebował ok. 1 minuty po otwarciu, teraz ok. 10 s | [#5484](https://github.com/nightscout/AndroidAPS/issues/5484), [#5485](https://github.com/nightscout/AndroidAPS/issues/5485), poprawione w `dev` |
 
 **Dlaczego zostaje:** zapasowy codzienny build bez Live Activity i bez Home Assistant.
 `ios-live-activity` zawiera wszystko z tej gałęzi.
 
-**Budowanie:** Actions → **iOS TestFlight** → Run workflow → gałąź `ios-trend-arrow`. W TestFlight
-jako **AAPSClient** (ostatni build 1495539).
+**Budowanie:** Actions → **iOS TestFlight (b-hubit)** → Run workflow → gałąź `ios-trend-arrow`. W TestFlight
+jako **AAPSClient**.
 
-**Przy nowym wydaniu AAPS:** wmerguj `master` do tej gałęzi; tam, gdzie twórcy poprawili ten sam
-problem (start, IOB), weź ich kod i usuń nasz; strzałkę zostaw, dopóki #5512 nie jest rozwiązane.
+**Przy nowym wydaniu AAPS:** wmerguj `master` do tej gałęzi; strzałkę zostaw, dopóki #5512 nie jest
+rozwiązane. Poprawki szybkości z wersji na 4.0.0 są teraz oficjalne (4.0.1).
 
 ## Gałęzie
 
@@ -34,7 +33,7 @@ problem (start, IOB), weź ich kod i usuń nasz; strzałkę zostaw, dopóki #551
 
 ## Budowanie
 
-1. Actions → **iOS TestFlight** → **Run workflow** → wybierz gałąź → Run. Ok. 40–60 min.
+1. Actions → **iOS TestFlight (b-hubit)** → **Run workflow** → wybierz gałąź → Run. Ok. 40–60 min.
 2. Build pojawia się w TestFlight 5–15 min później (App Store Connect → AAPSClient → TestFlight).
    Numer buildu to liczba minut od 1.01.2024, więc zawsze rośnie. Zapisz go w `ios-builds`.
 3. Już skonfigurowane (potrzebne ponownie tylko w nowej organizacji): sekrety organizacji `TEAMID`,
@@ -46,9 +45,8 @@ problem (start, IOB), weź ich kod i usuń nasz; strzałkę zostaw, dopóki #551
 
 ## Nowe wydanie AAPS
 
-1. `master` → **Sync fork → Update branch**. Spodziewaj się konfliktu w
-   `.github/workflows/ios-testflight.yml`: 4.0.1 przynosi własny plik o tej nazwie. Zostaw nasz pod
-   inną nazwą, np. `b-hubit-ios-testflight.yml`, żeby oba mogły istnieć.
+1. `master` → **Sync fork → Update branch**. Nasz workflow to `.github/workflows/b-hubit-ios-testflight.yml`
+   („iOS TestFlight (b-hubit)”); oficjalny `ios-testflight.yml` zostaje bez zmian i nie działa w forkach.
 2. Wmerguj `master` do `ios-trend-arrow` i `ios-live-activity` (pull request `master` → gałąź).
 3. Zbuduj, przetestuj na telefonie, dopisz buildy w `ios-builds`.
 
@@ -56,9 +54,9 @@ problem (start, IOB), weź ich kod i usuń nasz; strzałkę zostaw, dopóki #551
 
 | Zgłoszenie | Temat | Stan |
 |---|---|---|
-| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | wolny start na iOS (strefa czasowa) | poprawione w `dev` |
-| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | pierwsze przeliczenie IOB czeka na zdarzenie | poprawione w `dev` |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | fałszywy alarm „brak odczytów BG” po starcie / powrocie | poprawione w `dev` |
+| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | wolny start na iOS (strefa czasowa) | poprawione w 4.0.1 |
+| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | pierwsze przeliczenie IOB czeka na zdarzenie | poprawione w 4.0.1 |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | fałszywy alarm „brak odczytów BG” po starcie / powrocie | poprawione w 4.0.1 |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | strzałka trendu inna niż w Dexcomie | otwarte |
 
 ## Zasady
