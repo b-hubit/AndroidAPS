@@ -6,8 +6,8 @@ This fork builds the iOS **AAPSClient** (the AAPS follower and remote-control ap
 
 ## This branch: `master`
 
-**What it is:** the official AAPS `master` (release 4.0.0) plus two things: the
-`iOS TestFlight` workflow and Fastlane Match signing (`ios/app/fastlane`). No change to the app.
+**What it is:** the official AAPS `master` (release 4.0.1) plus two things: the
+`iOS TestFlight (b-hubit)` workflow and Fastlane Match signing (`ios/app/fastlane`). No change to the app.
 
 **Why:** GitHub only offers a workflow that exists on the default branch, so the build pipeline
 lives here. Everything else branches off this clean base.
@@ -29,7 +29,7 @@ lives here. Everything else branches off this clean base.
 
 ## Building
 
-1. Actions → **iOS TestFlight** → **Run workflow** → choose the branch → Run. About 40–60 min.
+1. Actions → **iOS TestFlight (b-hubit)** → **Run workflow** → choose the branch → Run. About 40–60 min.
 2. TestFlight shows the build 5–15 min later (App Store Connect → AAPSClient → TestFlight). The build
    number is the minutes since 1 Jan 2024, so it only grows. Record it in `ios-builds`.
 3. Already in place (only needed again for a new organisation): org secrets `TEAMID`,
@@ -41,9 +41,8 @@ lives here. Everything else branches off this clean base.
 
 ## New AAPS release
 
-1. `master` → **Sync fork → Update branch**. Expect a conflict in `.github/workflows/ios-testflight.yml`:
-   upstream 4.0.1 brings its own file with that name. Keep ours (rename it, e.g. to
-   `b-hubit-ios-testflight.yml`) so both can exist.
+1. `master` → **Sync fork → Update branch**. Our workflow is `.github/workflows/b-hubit-ios-testflight.yml`
+   ("iOS TestFlight (b-hubit)"); the official `ios-testflight.yml` stays as it is and does not run in forks.
 2. Merge `master` into `ios-trend-arrow` and `ios-live-activity` (a pull request `master` → branch).
 3. Build, test on the phone, add the builds to `ios-builds`.
 
@@ -51,9 +50,9 @@ lives here. Everything else branches off this clean base.
 
 | Issue | Topic | State |
 |---|---|---|
-| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | slow start on iOS (time zone) | fixed in `dev` |
-| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | first IOB calculation waits for an event | fixed in `dev` |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | false "BG readings missed" after start / resume | fixed in `dev` |
+| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | slow start on iOS (time zone) | fixed in 4.0.1 |
+| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | first IOB calculation waits for an event | fixed in 4.0.1 |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | false "BG readings missed" after start / resume | fixed in 4.0.1 |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | trend arrow differs from Dexcom | open |
 
 ## Rules

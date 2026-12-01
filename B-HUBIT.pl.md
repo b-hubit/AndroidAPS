@@ -6,8 +6,8 @@ Ten fork buduje **AAPSClient** na iOS (aplikację AAPS do podglądu i zdalnego s
 
 ## Ta gałąź: `master`
 
-**Co zawiera:** oficjalny `master` AAPS (wydanie 4.0.0) i dwie rzeczy więcej: workflow
-`iOS TestFlight` oraz podpisywanie przez Fastlane Match (`ios/app/fastlane`). Aplikacja bez zmian.
+**Co zawiera:** oficjalny `master` AAPS (wydanie 4.0.1) i dwie rzeczy więcej: workflow
+`iOS TestFlight (b-hubit)` oraz podpisywanie przez Fastlane Match (`ios/app/fastlane`). Aplikacja bez zmian.
 
 **Po co:** GitHub pokazuje workflow tylko wtedy, gdy jest w gałęzi domyślnej, więc tu jest cała
 maszyneria budowania. Pozostałe gałęzie odchodzą od tej czystej bazy.
@@ -29,7 +29,7 @@ maszyneria budowania. Pozostałe gałęzie odchodzą od tej czystej bazy.
 
 ## Budowanie
 
-1. Actions → **iOS TestFlight** → **Run workflow** → wybierz gałąź → Run. Ok. 40–60 min.
+1. Actions → **iOS TestFlight (b-hubit)** → **Run workflow** → wybierz gałąź → Run. Ok. 40–60 min.
 2. Build pojawia się w TestFlight 5–15 min później (App Store Connect → AAPSClient → TestFlight).
    Numer buildu to liczba minut od 1.01.2024, więc zawsze rośnie. Zapisz go w `ios-builds`.
 3. Już skonfigurowane (potrzebne ponownie tylko w nowej organizacji): sekrety organizacji `TEAMID`,
@@ -41,9 +41,8 @@ maszyneria budowania. Pozostałe gałęzie odchodzą od tej czystej bazy.
 
 ## Nowe wydanie AAPS
 
-1. `master` → **Sync fork → Update branch**. Spodziewaj się konfliktu w
-   `.github/workflows/ios-testflight.yml`: 4.0.1 przynosi własny plik o tej nazwie. Zostaw nasz pod
-   inną nazwą, np. `b-hubit-ios-testflight.yml`, żeby oba mogły istnieć.
+1. `master` → **Sync fork → Update branch**. Nasz workflow to `.github/workflows/b-hubit-ios-testflight.yml`
+   („iOS TestFlight (b-hubit)”); oficjalny `ios-testflight.yml` zostaje bez zmian i nie działa w forkach.
 2. Wmerguj `master` do `ios-trend-arrow` i `ios-live-activity` (pull request `master` → gałąź).
 3. Zbuduj, przetestuj na telefonie, dopisz buildy w `ios-builds`.
 
@@ -51,9 +50,9 @@ maszyneria budowania. Pozostałe gałęzie odchodzą od tej czystej bazy.
 
 | Zgłoszenie | Temat | Stan |
 |---|---|---|
-| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | wolny start na iOS (strefa czasowa) | poprawione w `dev` |
-| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | pierwsze przeliczenie IOB czeka na zdarzenie | poprawione w `dev` |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | fałszywy alarm „brak odczytów BG” po starcie / powrocie | poprawione w `dev` |
+| [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | wolny start na iOS (strefa czasowa) | poprawione w 4.0.1 |
+| [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | pierwsze przeliczenie IOB czeka na zdarzenie | poprawione w 4.0.1 |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | fałszywy alarm „brak odczytów BG” po starcie / powrocie | poprawione w 4.0.1 |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | strzałka trendu inna niż w Dexcomie | otwarte |
 
 ## Zasady
