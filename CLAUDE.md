@@ -1,5 +1,9 @@
 # Project Preferences
 
+> **b-hubit fork:** first read [B-HUBIT-NOTES.md](B-HUBIT-NOTES.md) (notes for Claude: owner, rules,
+> open items) and [B-HUBIT.md](B-HUBIT.md). This file is the official project's; in a cloud session its
+> Windows/macOS machine rules do not apply, its code rules do.
+
 ## CRITICAL: Bash Command Rules (applies to ALL agents too)
 
 - **NEVER use `cd && command` or `cd; command` in Bash calls** — triggers security approval prompts

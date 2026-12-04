@@ -56,10 +56,12 @@ solved. The speed fixes this branch had on 4.0.0 are now the official ones (4.0.
 |---|---|---|
 | [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | slow start on iOS (time zone) | fixed in 4.0.1 |
 | [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | first IOB calculation waits for an event | fixed in 4.0.1 |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | false "BG readings missed" after start / resume | fixed in 4.0.1 |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | false "BG readings missed" after start / resume | fixed in 4.0.1, but a race was left; our fix `2fccde6` (build 1538470) in testing |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | trend arrow differs from Dexcom | open |
 
 ## Rules
+
+- Notes for Claude (owner, how to work, open items, Home Assistant): [B-HUBIT-NOTES.md](B-HUBIT-NOTES.md).
 
 - AAPS [CONTRIBUTING.md](CONTRIBUTING.md) does not accept AI-generated pull requests. Report problems
   upstream as issues with a description; do not send this fork's code as pull requests. The work in
