@@ -26,7 +26,8 @@ Każdy build zawiera wszystko z wcześniejszych buildów tej samej linii zmian
 | 1522607 | 23.11.2026 | AAPS Live | `ios-live-activity` | [`be85022`](https://github.com/b-hubit/AndroidAPS/commit/be85022) | Osobny pasek dla każdego iPhone'a – kilka osób może obserwować jednocześnie (aplikacja wysyła identyfikator urządzenia) | aktywny |
 | 1525674 | 25.11.2026 | AAPS Live | `ios-live-activity` | [`9e86e34`](https://github.com/b-hubit/AndroidAPS/commit/9e86e34) | Ostrzeżenia na pasku: czerwony (!) = brak aktualizacji od 5 min, pomarańczowy ⚠ = odczyt starszy niż 11 min (wymaga nowego `aaps_live_activity.py`) | aktywny |
 | 1534200 | 01.12.2026 | AAPSClient | `ios-trend-arrow` | [`e3f1993`](https://github.com/b-hubit/AndroidAPS/commit/e3f1993) | **AAPS 4.0.1** + strzałka Dexcom, bez paska Live. Dawne poprawki szybkości są już oficjalne (4.0.1) | aktywny |
-| 1534312 | 01.12.2026 | AAPS Live | `ios-live-activity` | [`626d263`](https://github.com/b-hubit/AndroidAPS/commit/626d263) | **AAPS 4.0.1** + strzałka Dexcom + pasek Live z ostrzeżeniami (ekran blokady, Dynamic Island, Watch, CarPlay). Dawne poprawki szybkości i alarmu „brak odczytów” są już oficjalne (4.0.1) | **aktualny** |
+| 1534312 | 01.12.2026 | AAPS Live | `ios-live-activity` | [`626d263`](https://github.com/b-hubit/AndroidAPS/commit/626d263) | **AAPS 4.0.1** + strzałka Dexcom + pasek Live z ostrzeżeniami (ekran blokady, Dynamic Island, Watch, CarPlay). Dawne poprawki szybkości i alarmu „brak odczytów” są już oficjalne (4.0.1) | aktywny |
+| 1538470 | 04.12.2026 | AAPS Live | `ios-live-activity` | [`2fccde6`](https://github.com/b-hubit/AndroidAPS/commit/2fccde6) | 4.0.1 dalej dawał fałszywy alarm „brak odczytów BG” zaraz po otwarciu: sprawdzanie co 5 min mogło ruszyć przed wstrzymaniem alarmu po powrocie. Teraz samo wstrzymuje alarm po uśpieniu (zgłoszenie #5495) | **aktualny** |
 
 ## Gałęzie
 
@@ -46,5 +47,5 @@ Gałęzie `b-hubit-ios-testflight`, `b-hubit-ios-match`, `ios-perf-test`, `ios-b
 |---|---|---|
 | [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | Wolny start na iOS (strefa czasowa) | Poprawione w `dev` (`d891e61`, `11f05d3`) |
 | [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | Pierwsze przeliczenie IOB czeka na zdarzenie | Poprawione w `dev` (`4399aea`, `9668ca4`) |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | Fałszywy alarm „brak odczytów BG” po starcie / powrocie | Poprawione w `dev` (`3c05320`) |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | Fałszywy alarm „brak odczytów BG” po starcie / powrocie | Poprawione w `dev` (`3c05320`), ale w 4.0.1 został wyścig; nasza poprawka `2fccde6` w testach |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | Inna strzałka trendu niż w Dexcomie | Otwarte |
