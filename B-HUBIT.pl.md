@@ -70,10 +70,12 @@ Brak paska na zegarku, choć jest na iPhonie: uruchom ponownie iPhone'a i zegare
 |---|---|---|
 | [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | wolny start na iOS (strefa czasowa) | poprawione w 4.0.1 |
 | [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | pierwsze przeliczenie IOB czeka na zdarzenie | poprawione w 4.0.1 |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | fałszywy alarm „brak odczytów BG” po starcie / powrocie | poprawione w 4.0.1 |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | fałszywy alarm „brak odczytów BG” po starcie / powrocie | poprawione w 4.0.1, ale został wyścig; nasza poprawka `2fccde6` (build 1538470) w testach |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | strzałka trendu inna niż w Dexcomie | otwarte |
 
 ## Zasady
+
+- Notatki dla Claude'a (właściciel, sposób pracy, otwarte sprawy, Home Assistant): [B-HUBIT-NOTES.pl.md](B-HUBIT-NOTES.pl.md).
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) AAPS nie przyjmuje pull requestów napisanych przez AI. Problemy
   zgłaszaj twórcom jako issue z opisem, nie wysyłaj kodu z tego forka. Prace w tym forku powstały
