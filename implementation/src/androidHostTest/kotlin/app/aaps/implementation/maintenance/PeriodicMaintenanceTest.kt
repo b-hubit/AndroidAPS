@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test
 import org.mockito.Mock
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
+import org.mockito.kotlin.inOrder
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
@@ -59,6 +60,45 @@ class PeriodicMaintenanceTest : TestBase() {
         sut.runOnce()
 
         verify(localAlertUtils).shortenSnoozeInterval()
+    }
+
+    /**
+     * #5495: iOS wakes the process and this loop runs before the foreground handler. A pass long
+     * after the last one must pre-snooze first, or the stale-data alarm sounds on old local data.
+     */
+    @Test
+    fun `a pass after a sleep pre-snoozes before the missed reading check`() = runTest {
+        whenever(dateUtil.now()).thenReturn(T.mins(100).msecs())
+        sut.scheduledPass()
+        whenever(dateUtil.now()).thenReturn(T.mins(100).msecs() + T.mins(40).msecs())
+
+        sut.scheduledPass()
+
+        val order = inOrder(localAlertUtils)
+        order.verify(localAlertUtils).preSnoozeAlarms()
+        order.verify(localAlertUtils).checkStaleBGAlert()
+    }
+
+    /** On time, nothing changes: the alarm still fires when the CGM really stops. */
+    @Test
+    fun `passes on time do not pre-snooze`() = runTest {
+        whenever(dateUtil.now()).thenReturn(T.mins(100).msecs())
+        sut.scheduledPass()
+        whenever(dateUtil.now()).thenReturn(T.mins(105).msecs())
+        sut.scheduledPass()
+
+        verify(localAlertUtils, never()).preSnoozeAlarms()
+    }
+
+    /** The start-up pass has no last pass to compare with; `AapsAppHost` pre-snoozes before it. */
+    @Test
+    fun `the first pass does not pre-snooze`() = runTest {
+        whenever(dateUtil.now()).thenReturn(T.mins(100).msecs())
+
+        sut.scheduledPass()
+
+        verify(localAlertUtils, never()).preSnoozeAlarms()
+        verify(localAlertUtils).checkStaleBGAlert()
     }
 
     @Test
