@@ -80,13 +80,36 @@ class PeriodicMaintenance(
         scope.launch {
             while (isActive) {
                 try {
-                    runOnce()
+                    scheduledPass()
                 } catch (e: Exception) {
                     aapsLogger.error(LTag.CORE, "Periodic maintenance pass failed", e)
                 }
                 delay(INTERVAL)
             }
         }
+    }
+
+    /** When [scheduledPass] last ran, 0 before the first one. */
+    private var lastPassAt = 0L
+
+    /**
+     * One pass of the [start] loop: [runOnce], after a pre-snooze if the process was asleep.
+     *
+     * iOS suspends the process. When it wakes up, this loop can run at once, on its own thread,
+     * before the foreground handler in `AapsAppHost` has pre-snoozed the alarm. The newest stored
+     * reading is then old only because nothing ran, and "BG readings missed" sounds while Nightscout
+     * has the data (nightscout/AndroidAPS#5495). A pass that comes much later than [INTERVAL] means
+     * exactly that sleep, so the loop pre-snoozes for itself and does not depend on which thread
+     * wins. Android never gets here: `KeepAliveWorker` calls [runOnce] directly.
+     */
+    internal suspend fun scheduledPass() {
+        val now = dateUtil.now()
+        if (lastPassAt != 0L && now - lastPassAt > 2 * INTERVAL.inWholeMilliseconds) {
+            aapsLogger.debug(LTag.CORE, "Maintenance pass ${(now - lastPassAt) / 1000}s after the last one, the app was asleep: pre-snoozing alarms")
+            localAlertUtils.preSnoozeAlarms()
+        }
+        lastPassAt = now
+        runOnce()
     }
 
     /**
