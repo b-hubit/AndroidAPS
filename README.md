@@ -28,6 +28,7 @@ Each build contains everything from the earlier builds of the same line of chang
 | 1534200 | 01.12.2026 | AAPSClient | `ios-trend-arrow` | [`e3f1993`](https://github.com/b-hubit/AndroidAPS/commit/e3f1993) | **AAPS 4.0.1** + Dexcom trend arrow, no Live Activity. The old speed fixes are now official (4.0.1) | active |
 | 1534312 | 01.12.2026 | AAPS Live | `ios-live-activity` | [`626d263`](https://github.com/b-hubit/AndroidAPS/commit/626d263) | **AAPS 4.0.1** + Dexcom trend arrow + Live Activity bar with warnings (Lock Screen, Dynamic Island, Watch, CarPlay). Old speed and missed-readings fixes are now official (4.0.1) | active |
 | 1538470 | 04.12.2026 | AAPS Live | `ios-live-activity` | [`2fccde6`](https://github.com/b-hubit/AndroidAPS/commit/2fccde6) | 4.0.1 still raised a false “BG readings missed” right after opening: the 5-min check could run before the resume pre-snooze. The check now pre-snoozes by itself after a sleep (issue #5495) | **current** |
+| 1561512 | 20.12.2026 | AAPSClient | `ios-trend-arrow` | [`f609166`](https://github.com/b-hubit/AndroidAPS/commit/f609166) | AAPS 4.0.1 + Dexcom trend arrow, no Live Activity, with the fix for the false “BG readings missed” after opening (`3f458b6`, issue #5495) | **current** (backup, no Live Activity) |
 
 ## Branches
 
@@ -47,5 +48,5 @@ Branches `b-hubit-ios-testflight`, `b-hubit-ios-match`, `ios-perf-test`, `ios-bg
 |---|---|---|
 | [#5484](https://github.com/nightscout/AndroidAPS/issues/5484) | Slow start on iOS (time zone) | Fixed in `dev` (`d891e61`, `11f05d3`) |
 | [#5485](https://github.com/nightscout/AndroidAPS/issues/5485) | First IOB calculation waits for an event | Fixed in `dev` (`4399aea`, `9668ca4`) |
-| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | False “BG readings missed” after start / resume | Fixed in `dev` (`3c05320`), but a race is left in 4.0.1; our fix `2fccde6` in testing |
+| [#5495](https://github.com/nightscout/AndroidAPS/issues/5495) | False “BG readings missed” after start / resume | Fixed in `dev` (`3c05320`), but a race is left in 4.0.1; our fix in testing: `2fccde6` (AAPS Live), `3f458b6` (AAPSClient) |
 | [#5512](https://github.com/nightscout/AndroidAPS/issues/5512) | Trend arrow differs from Dexcom | Open |
